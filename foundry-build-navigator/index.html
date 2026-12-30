@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="author" content="Satya Bonda"><meta name="description" content="A 24-step route from problem to production on Azure and Microsoft Foundry: the prompts, the options and the principal's call at each step."><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Foundry Build Navigator</title>
 <style>
-/* Layout concept: a route chart for one build. Steps down the left, the prompt and its options side by side, then a preview of what runs next. The nine-layer gradient is the page's one signature. */
+/* Layout concept: a route chart for one build. Steps down the left, the prompt and its options side by side, then a preview of what runs next. The nine-layer colour ramp is the page's one signature. */
 :root {
   --bg: #F4F7F9; --surface: #FFFFFF; --sunk: #E9EFF3; --line: #D3DEE5; --fg: #17293A; --muted: #55697A;
   --navy: #1B3A5C; --blue: #1F6E8C; --teal: #2A8C82; --accent: #1F6E8C; --accent-soft: #E3EEF4;
@@ -37,7 +37,7 @@ pre { margin: 0; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .bar-in { max-width: 1560px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-block: 9px; }
 .brand { display: flex; align-items: center; gap: 9px; background: none; border: 0; padding: 0; font-family: var(--serif); font-size: 1.1rem; color: var(--navy); white-space: nowrap; }
-.brand i { display: grid; grid-template-columns: 1fr; width: 13px; height: 22px; border-radius: 2px; overflow: hidden; background: linear-gradient(180deg, var(--l1), var(--l5), var(--l9)); }
+.brand i { display: grid; grid-template-columns: 1fr; width: 13px; height: 22px; border-radius: 2px; overflow: hidden; background: var(--l5); }
 .tabs { display: flex; flex-wrap: wrap; gap: 2px; }
 .tabs button { background: none; border: 0; padding: 5px 10px; border-radius: 6px; color: var(--muted); font-size: .9rem; }
 .tabs button[aria-current="page"] { background: var(--accent-soft); color: var(--navy); font-weight: 600; }
