@@ -1,6 +1,6 @@
 """Render an explainer storyboard to GIF + MP4 + WebM + poster.
 
-Usage: python3 render.py auditor [compass ...] [--fps 10] [--only gif]
+Usage: python3 render.py auditor [compass ...] [--fps 30] [--only gif]
 Frames come from engine.html via setTime(t) in headless Chrome, so every frame is exact.
 """
 import argparse, json, pathlib, shutil, subprocess, tempfile
@@ -40,20 +40,20 @@ def encode(story_id, fps, tmp, only):
     src = ["-framerate", str(fps), "-i", str(tmp / "f%05d.png")]
     if only in (None, "gif"):
         ff(*src, "-vf",
-           "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];"
+           "fps=15,scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];"
            "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", str(OUT / f"{story_id}.gif"))
     if only in (None, "video"):
-        ff(*src, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-vf", "scale=1440:-2:flags=lanczos", "-crf", "26", "-preset", "slow", "-tune", "stillimage",
+        ff(*src, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-preset", "slow", "-tune", "animation",
            "-movflags", "+faststart", str(OUT / f"{story_id}.mp4"))
-        ff(*src, "-c:v", "libvpx-vp9", "-vf", "scale=1440:-2:flags=lanczos", "-b:v", "0", "-crf", "40", "-row-mt", "1", "-pix_fmt", "yuv420p",
+        ff(*src, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "28", "-row-mt", "1", "-pix_fmt", "yuv420p",
            str(OUT / f"{story_id}.webm"))
-        ff("-i", str(tmp / "poster.png"), "-vf", "scale=1280:-1:flags=lanczos", "-q:v", "4", str(OUT / f"{story_id}.jpg"))
+        ff("-i", str(tmp / "poster.png"), "-q:v", "2", str(OUT / f"{story_id}.jpg"))
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="+")
-    ap.add_argument("--fps", type=int, default=10)
+    ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--only", choices=["gif", "video"])
     a = ap.parse_args()
     for sid in a.ids:
