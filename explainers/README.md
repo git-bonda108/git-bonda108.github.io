@@ -5,7 +5,7 @@ Every frame is a pure function of time, so a render is repeatable.
 
 - `engine.html` — the 960×540 stage: step chips, chat panel, dashed system boundary with component tiles, a work area (documents, checks, hub, chain, lanes, log, stats, quote, ladder, meters, guided screen, quote compare, exact sum) and a numbered caption bar.
 - `storyboards/<id>.json` — one per project: intro card, scenes (`dur`, `step`, `lit` tiles, `chat` items, `work`, `cap`), outro card.
-- `render.py` — Playwright + ffmpeg. Writes `../assets/explainers/<id>.gif|mp4|webm|jpg`.
+- `render.py` — Playwright + ffmpeg. Writes `../assets/explainers/<id>.gif|mp4|jpg`.
 
 ```bash
 python3 render.py auditor compass flick quote-intelligence playground dragonfruit colearn

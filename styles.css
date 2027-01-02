@@ -12,9 +12,9 @@
   --shadow4:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);
   --shadow8:0 0 2px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.14);
   --shadow16:0 0 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.14);
-  --sans:"Anthropic Sans Web Text","Segoe UI Variable Text","Segoe UI",Aptos,-apple-system,sans-serif;
-  --serif:"Anthropic Serif Web Text Light",Georgia,serif;
-  --mono:"Anthropic Mono Web",Consolas,Menlo,monospace;
+  --sans:"Geist","Inter",-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --serif:"Geist","Inter",-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
   --max:1120px; --gutter:clamp(20px,4vw,48px); --r:var(--r-xl);
   /* legacy names used by the case-study pages, mapped onto Fluent tokens */
   --ink:var(--fg1); --ink-2:var(--fg2); --ink-3:var(--fg3);
@@ -327,11 +327,11 @@ html.js .reveal.in{opacity:1;transform:none}
 .flow-ctl button[data-act=play]{background:var(--brand-80);color:#fff;border-color:var(--brand-80)}
 .flow-ctl button:hover{background:var(--bg3)}.flow-ctl button[data-act=play]:hover{background:var(--brand-70)}
 .flow-ctl span{font-family:var(--mono);font-size:13.5px;color:var(--fg3);min-width:4.5ch;text-align:right}
-.flow-stage{padding:10px 12px 4px;background:var(--bg2)}
-.flow-stage svg{width:100%;height:auto;display:block;font-family:var(--sans)}
+.flow-stage{padding:10px 12px 4px;background:var(--bg2);overflow-x:auto;scrollbar-width:thin}
+.flow-stage svg{width:100%;min-width:960px;height:auto;display:block;font-family:var(--sans)}
 .flow .fn rect{fill:#fff;stroke:var(--stroke1);stroke-width:1.2;transition:all .3s ease}
 .flow .fn text{fill:var(--fg1);font-size:15px;font-weight:600}
-.flow .fn text.sub{fill:var(--fg3);font-size:12px;font-weight:400;font-family:var(--mono)}
+.flow .fn text.sub{fill:var(--fg3);font-size:11.5px;letter-spacing:-.04em;font-weight:400;font-family:var(--mono)}
 .flow .fn.k-store rect{fill:var(--bg3)}
 .flow .fn.k-gate rect{stroke:var(--warn);stroke-dasharray:5 3}
 .flow .fn.done rect{stroke:var(--brand-140);fill:#fff}
@@ -598,3 +598,17 @@ details.more-d>summary small{font-weight:400;color:var(--fg3)}
 @media (max-width:1024px){.blocks4{grid-template-columns:repeat(2,1fr)}.toolbox{grid-template-columns:1fr 1fr}.two-up,.eng-grid{grid-template-columns:1fr}.eng.span{grid-column:auto}}
 @media (max-width:720px){.blocks4,.toolbox,.xpia,.practices{grid-template-columns:1fr}.eng-list li{grid-template-columns:1fr;gap:2px}.diagram{padding:12px}.eng{padding:20px}}
 .blocks4>*,.two-up>*,.eng-grid>*,.toolbox>*,.xpia>*{min-width:0}
+
+/* Geist: lighter, tighter headings to match the home page; the mono is wider, so the run card steps down a size */
+h1,h2{font-weight:300;letter-spacing:-.03em;text-wrap:balance}
+.eval,.eval .row,.eval .top b{font-size:13.5px;letter-spacing:-.02em}
+.eval .row b,.eval .badge{white-space:nowrap}
+@media (max-width:720px){.eval .row b{white-space:normal}}
+
+/* navigation, buttons and labels are set in the mono face */
+.nav .links a,.btn,.label,.view-toggle button,.flow-ctl button,.rule .k,.teaser .block b,.layer b,.cred b.k,.facts b,.agent .k,.lrow b,.where li b,.glayer b,.fm .hd,.flow-head b,.engage .k,.keys li b,.idea .n,.tbl th,.gg .g i,dl.pbo dt,.view-dock::before,.practices li b,.toolbox h4,.eng .res b,.chain span b{font-family:var(--mono);font-weight:500;letter-spacing:-.025em}
+.label,.rule .k,.teaser .block b,.layer b,.cred b.k,.facts b,.agent .k,.lrow b,.where li b,.glayer b,.fm .hd,.flow-head b,.engage .k,.keys li b,.idea .n,.tbl th,.gg .g i,dl.pbo dt,.view-dock::before,.practices li b,.toolbox h4,.eng .res b,.chain span b{letter-spacing:.02em}
+.nav .links a,.btn,.view-toggle button{font-size:14.5px}
+
+/* a quiet signature on each drawing, so a screenshot keeps the name */
+.flow::after{content:"© Satya Bonda · git-bonda108.github.io";content:"© Satya Bonda · git-bonda108.github.io" / "";display:block;text-align:right;font:400 12px/1.4 var(--mono);color:#8092A5;padding:8px 16px 10px;border-top:1px solid var(--stroke2)}

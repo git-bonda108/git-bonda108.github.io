@@ -15,7 +15,7 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.flow').forEach(flow => {
     const data = JSON.parse(flow.querySelector('.flow-data').textContent);
-    const svg = flow.querySelector('svg'), nodes = [...svg.querySelectorAll('.fn')], edges = [...svg.querySelectorAll('.fe')];
+    const stage = flow.querySelector('.flow-stage'), svg = flow.querySelector('svg'), nodes = [...svg.querySelectorAll('.fn')], edges = [...svg.querySelectorAll('.fe')];
     const cap = flow.querySelector('.flow-cap'), cnt = flow.querySelector('[data-count]'), dots = flow.querySelector('.flow-dots');
     const playBtn = flow.querySelector('[data-act=play]');
     edges.forEach(e => { try { e.style.setProperty('--len', Math.ceil(e.getTotalLength())); } catch (_) {} });
@@ -28,6 +28,9 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.
       const cur = idx >= 0 ? data[idx] : {n:[],e:[]};
       nodes.forEach(n => { const id = n.dataset.n; n.classList.toggle('done', seen.has(id) && !(cur.n||[]).includes(id)); n.classList.toggle('on', (cur.n||[]).includes(id)); });
       edges.forEach(e => { const id = e.dataset.e; e.classList.toggle('done', seenE.has(id) && !(cur.e||[]).includes(id)); e.classList.toggle('on', (cur.e||[]).includes(id)); });
+      // on narrow screens the diagram keeps its full size and the view pans to the active step
+      const at = nodes.filter(n => n.classList.contains('on')).map(n => n.getBoundingClientRect()), box = stage.getBoundingClientRect();
+      if (stage.scrollWidth > stage.clientWidth) stage.scrollTo({ left: at.length ? stage.scrollLeft + (Math.min(...at.map(r => r.left)) + Math.max(...at.map(r => r.right))) / 2 - box.left - box.width / 2 : 0, behavior: reduce ? 'auto' : 'smooth' });
       [...dots.children].forEach((d, k) => { d.classList.toggle('done', k < idx); d.classList.toggle('on', k === idx); });
       if (idx >= 0) { cap.querySelector('[data-idx]').textContent = String(idx + 1).padStart(2, '0'); cap.querySelector('[data-title]').textContent = cur.t; cap.querySelector('[data-text]').textContent = cur.x; }
       else { cap.querySelector('[data-idx]').textContent = '—'; cap.querySelector('[data-title]').textContent = flow.dataset.intro || 'Press Play'; cap.querySelector('[data-text]').textContent = flow.dataset.introText || 'Step through the system the way I would explain it on a whiteboard.'; }
@@ -41,6 +44,9 @@ setTimeout(() => document.querySelectorAll('.reveal:not(.in)').forEach(el => el.
     playBtn.addEventListener('click', () => { take(); if (timer) stop(); else start(); });
     flow.querySelector('[data-act=step]').addEventListener('click', () => { take(); stop(); go(idx + 1 > data.length - 1 ? 0 : idx + 1); });
     flow.querySelector('[data-act=reset]').addEventListener('click', () => { take(); stop(); go(-1); });
+    // a sideways swipe on the diagram also hands control to the reader, so the view stays where they put it
+    let touching = false; ['touchstart', 'touchend', 'touchcancel'].forEach(k => stage.addEventListener(k, () => { touching = k === 'touchstart'; }, { passive: true }));
+    stage.addEventListener('scroll', () => { if (touching && timer) { take(); stop(); } }, { passive: true });
     flow.tabIndex = 0;
     flow.addEventListener('keydown', ev => {
       if (ev.target.closest('button')) return;
@@ -98,3 +104,6 @@ document.querySelectorAll('.pfilter button').forEach(b=>b.addEventListener('clic
     vids.forEach(v => io.observe(v));
   }
 })();
+
+// a long copied passage carries its source; a copied name, address or sentence does not
+document.addEventListener('copy', e => { const s = String(getSelection()); if (s.length < 240) return; e.preventDefault(); e.clipboardData.setData('text/plain', `${s}\n\nSource: Satya Bonda, ${location.origin}${location.pathname}`); });
